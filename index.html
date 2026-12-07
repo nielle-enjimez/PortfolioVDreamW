@@ -990,7 +990,7 @@ adminInit().then(function(){if(location.hash==='#admin')renderAdmin()});
   box.innerHTML='<span class="pill">ACHIEVEMENTS</span>'+(SITE.achievements.length?
    '<div style="display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;justify-content:safe center;padding:14px 2px">'+SITE.achievements.map(function(x){
     return '<div class="pc" style="flex:0 0 210px;scroll-snap-align:start"><img src="'+esc(okImg(x.img))+'" alt="'+esc(x.title)+'" style="width:100%;height:190px;object-fit:cover">'+
-     '<div class="row">'+likeBtn(x.id)+'<button class="btn" data-ach="'+esc(x.id)+'" style="padding:5px 16px">view</button></div></div>';
+     '<div class="row">'+likeBtn(x.id)+'<button class="btn" data-ach="'+esc(x.id)+'" style="padding:5px 16px">view</button></div><div style="padding:0 10px 10px;font-size:.8rem"><b>'+esc(x.title)+'</b><div style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">'+esc(x.text||'No description added yet.')+'</div></div></div>';
    }).join('')+'</div>':'<p>No achievements added yet.</p>');
  };
 
@@ -1003,15 +1003,19 @@ adminInit().then(function(){if(location.hash==='#admin')renderAdmin()});
   if(id.indexOf('ach-')!==0)return work(id);
   var x=find(id.slice(4));
   if(!x){location.hash='skills';return}
+  setTimeout(function(){
+   document.querySelectorAll('[data-nav]').forEach(function(a){if(a.dataset.nav==='skills')a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+   document.title='Skills · Verdant Dreamwaves';
+  },0);
   var all=SITE.achievements,next=all[(all.indexOf(x)+1)%all.length];
   var photos=(x.photos||[]).map(function(p){
-   return '<img class="photo" src="'+esc(okImg(p.url))+'" alt="'+esc(x.title)+'" style="flex:0 0 min(80%,320px);height:240px;object-fit:cover">';
+   return '<img class="photo" src="'+esc(okImg(p.url))+'" alt="'+esc(x.title)+'" style="width:min(100%,300px);height:240px;object-fit:cover">';
   }).join('');
   $('#work').innerHTML='<div class="card">'+
    '<div class="tools"><a class="btn" href="#skills">&lt; back</a><div class="r">'+likeBtn(x.id)+'</div></div>'+
-   '<div class="proj"><div><h2>'+esc(x.title)+'</h2><b style="font-size:.85rem">Description</b>'+longText(x.text)+'</div>'+
+   '<div class="proj"><div><h2>'+esc(x.title)+'</h2><b style="font-size:.85rem">Description</b>'+longText(x.text||'No description added yet.')+'</div>'+
    (okImg(x.img)?'<img class="photo" src="'+esc(x.img)+'" alt="'+esc(x.title)+'" style="max-height:420px">':'')+'</div>'+
-   (photos?'<div style="display:flex;gap:12px;overflow-x:auto;margin-top:14px">'+photos+'</div>':'')+
+   (photos?'<div style="display:flex;flex-wrap:wrap;direction:rtl;gap:12px;margin-top:14px">'+photos+'</div>':'')+
    '<div class="meta" style="margin-top:14px"><div><b>Achievement Title:</b>'+esc(x.title)+'</div><div><b>Category:</b>Achievement</div></div>'+
    (all.length>1?'<div style="text-align:right;margin-top:14px"><a class="btn out" href="#work-ach-'+esc(next.id)+'">next achievement &gt;</a></div>':'')+
    '</div>';
