@@ -171,6 +171,43 @@ var VDA_SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmF
     window.addEventListener('hashchange', hashCheck); hashCheck();
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && S.open) openAdmin(false); });
   }
+     /* ---------- NEW: achievements, about boxes, resume, skill cards, location ---------- */
+  function prep() {
+    if (!W) return; var a = W.about || (W.about = {}), site = P() || {};
+    if (!a.boxes) a.boxes = [{ title: 'Interests / Goals', text: [].concat(a.interests || '').join('\n\n') }, { title: 'Biography', text: [].concat(a.bio || '').join('\n\n') }];
+    if (!a.resume) a.resume = ['Personal Information', 'Career Objective', 'Education', 'Experience', 'Certifications and Trainings', 'Languages', 'References'].map(function (t) { return { title: t, text: '' }; });
+    if (!a.achievements) a.achievements = clone(site.achievements || []);
+    if (!a.skillCards) a.skillCards = clone(site.skillCards || []);
+  }
+  function list(key, label, hasImg) {
+    return '<p><button class="vda-b" data-va="xadd" data-k="' + key + '">+ Add ' + label + '</button></p>' + W.about[key].map(function (x, i) {
+      var p = 'about.' + key + '.' + i + '.';
+      return '<div class="vda-card">' + fld('Title', p + 'title', x.title) + (hasImg ? imgFld('Image', p + 'img', x.img) : '') + fld('Description', p + 'text', x.text, { area: 1, rows: 4 }) +
+        '<p><button class="vda-b d" data-va="xdel" data-k="' + key + '" data-i="' + i + '">Delete</button></p></div>';
+    }).join('');
+  }
+  var oAbout = tabAbout, oSkills = tabSkills, oContact = tabContact, oRender = render, oClick = onClick, oLoad = loadData, oSave = save;
+  tabAbout = function () { prep(); var a = W.about; return fld('Name', 'about.name', a.name) + fld('Role line', 'about.kicker', a.kicker) + fld('Short intro', 'about.intro', a.intro, { area: 1, rows: 3 }) + imgFld('Photo', 'about.photo', a.photo) + '<h3>Boxes</h3>' + list('boxes', 'box') + '<h3>Resume</h3>' + list('resume', 'resume section'); };
+  tabSkills = function () { prep(); return oSkills() + '<h3>Skill cards</h3>' + list('skillCards', 'skill card', true); };
+  tabContact = function () { return fld('Where to find me (city, province)', 'contact.location', W.contact.location || '') + oContact(); };
+  render = function () {
+    var tab = S.tab; if (tab === 'ach') S.tab = 'contact'; oRender(); S.tab = tab;
+    var tabs = q('#vda-body .vda-tabs'); if (!tabs) return;
+    if (tab === 'ach') [].forEach.call(tabs.children, function (b) { b.classList.add('o'); });
+    tabs.insertAdjacentHTML('beforeend', '<button class="vda-b ' + (tab === 'ach' ? '' : 'o') + '" data-va="tab" data-t="ach">Achievements</button>');
+    if (tab === 'ach') { prep(); tabs.nextElementSibling.innerHTML = list('achievements', 'achievement', true); }
+  };
+  onClick = function (e) {
+    var t = e.target.closest('[data-va]'), a = t && t.dataset.va;
+    if (a !== 'xadd' && a !== 'xdel') return oClick(e);
+    prep(); var k = t.dataset.k, items = W.about[k];
+    if (a === 'xadd') items.push({ id: k.charAt(0) + Date.now().toString(36), title: 'New item', img: '', text: '' });
+    else { if (!t.dataset.sure) { t.dataset.sure = '1'; t.textContent = 'Tap again to confirm'; return; } var gone = items.splice(+t.dataset.i, 1)[0]; if (gone.imgPath) trash.push(gone.imgPath); }
+    dirty(); render();
+  };
+  function showExtras() { var site = P(); if (!site || !site.about) return; if (site.about.achievements) site.achievements = clone(site.about.achievements); if (site.about.skillCards) site.skillCards = clone(site.about.skillCards); refresh(); }
+  loadData = async function () { await oLoad(); showExtras(); };
+  save = async function () { prep(); await oSave(); if (!S.dirty) showExtras(); };
   function init() { mount(); start(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
