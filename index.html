@@ -956,6 +956,24 @@ adminInit().then(function(){if(location.hash==='#admin')renderAdmin()});
  renderAll();if(location.hash==='#admin')renderAdmin();
 })();
 </script>
+  <script>
+/* Show all achievement photos in the view window */
+(function(){
+ var prev=openAch;
+ openAch=function(id){
+  prev(id);
+  var item=SITE.achievements.filter(function(a){return a.id===id})[0];
+  var box=document.querySelector('#achd .dlg');
+  if(!item||!box)return;
+  (item.photos||[]).forEach(function(p){
+   var img=document.createElement('img');
+   img.src=okImg(p.url);
+   img.alt=item.title;
+   box.appendChild(img);
+  });
+ };
+})();
+</script>
 <script src="admin.js"></script>
 </body>
 </html>
