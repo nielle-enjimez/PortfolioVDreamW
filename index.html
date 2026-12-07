@@ -956,24 +956,48 @@ adminInit().then(function(){if(location.hash==='#admin')renderAdmin()});
  renderAll();if(location.hash==='#admin')renderAdmin();
 })();
 </script>
-  <script>
-/* Show all achievement photos in the view window */
+ <script>
+/* Achievements: label, swipeable cards, full page view like works */
 (function(){
- var prev=openAch;
- openAch=function(id){
-  prev(id);
-  var item=SITE.achievements.filter(function(a){return a.id===id})[0];
-  var box=document.querySelector('#achd .dlg');
-  if(!item||!box)return;
-  (item.photos||[]).forEach(function(p){
-   var img=document.createElement('img');
-   img.src=okImg(p.url);
-   img.alt=item.title;
-   box.appendChild(img);
-  });
+ var skills=renderSkills,work=renderWork,view=openAch;
+ function find(id){return SITE.achievements.filter(function(a){return a.id===id})[0]}
+ 
+ renderSkills=function(){
+  skills();
+  var btn=$('#achbtn');if(!btn)return;
+  var label=document.createElement('span');
+  label.className='pill';
+  label.textContent='ACHIEVEMENTS';
+  btn.replaceWith(label);
+  $('#achlist').hidden=false;
  };
+ 
+ openAch=function(id){
+  if(find(id))location.hash='work-ach-'+id;
+  else view(id);
+ };
+ 
+ renderWork=function(id){
+  if(id.indexOf('ach-')!==0)return work(id);
+  var x=find(id.slice(4));
+  if(!x){location.hash='skills';return}
+  var all=SITE.achievements,next=all[(all.indexOf(x)+1)%all.length];
+  var photos=(x.photos||[]).map(function(p){
+   return '<img class="photo" src="'+esc(okImg(p.url))+'" alt="'+esc(x.title)+'" style="flex:0 0 min(80%,320px);height:240px;object-fit:cover">';
+  }).join('');
+  $('#work').innerHTML='<div class="card">'+
+   '<div class="tools"><a class="btn" href="#skills">&lt; back</a><div class="r">'+likeBtn(x.id)+'</div></div>'+
+   '<div class="proj"><div><h2>'+esc(x.title)+'</h2><b style="font-size:.85rem">Description</b>'+longText(x.text)+'</div>'+
+   (okImg(x.img)?'<img class="photo" src="'+esc(x.img)+'" alt="'+esc(x.title)+'" style="max-height:420px">':'')+'</div>'+
+   (photos?'<div style="display:flex;gap:12px;overflow-x:auto;margin-top:14px">'+photos+'</div>':'')+
+   (all.length>1?'<div style="text-align:right;margin-top:14px"><a class="btn out" href="#work-ach-'+esc(next.id)+'">next achievement &gt;</a></div>':'')+
+   '</div>';
+ };
+ 
+ renderAll();
 })();
 </script>
+ 
 <script src="admin.js"></script>
 </body>
 </html>
