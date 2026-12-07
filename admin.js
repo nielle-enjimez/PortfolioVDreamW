@@ -208,6 +208,42 @@ var VDA_SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmF
   function showExtras() { var site = P(); if (!site || !site.about) return; if (site.about.achievements) site.achievements = clone(site.about.achievements); if (site.about.skillCards) site.skillCards = clone(site.about.skillCards); refresh(); }
   loadData = async function () { await oLoad(); showExtras(); };
   save = async function () { prep(); await oSave(); if (!S.dirty) showExtras(); };
+     /* ---------- NEW: multiple photos per achievement ---------- */
+  var oList = list, oChange = onChange, oClick2 = onClick;
+  list = function (key, label, hasImg) {
+    var html = oList(key, label, hasImg); if (key !== 'achievements') return html;
+    var box = document.createElement('div'); box.innerHTML = html;
+    [].forEach.call(box.querySelectorAll('.vda-card'), function (card, i) {
+      var thumbs = (W.about.achievements[i].photos || []).map(function (p, n) {
+        return '<img src="' + esc(okImg(p.url)) + '" alt=""><button class="vda-b d" data-va="xphoto" data-i="' + i + '" data-n="' + n + '">Remove</button>';
+      }).join('');
+      card.insertAdjacentHTML('beforeend', '<div class="vda-l">More photos (you can select several)<div class="vda-img">' + thumbs + '<input type="file" accept="image/*" multiple data-vmore="' + i + '"></div></div>');
+    });
+    return box.innerHTML;
+  };
+  onChange = async function (e) {
+    var t = e.target; if (!t.dataset || t.dataset.vmore == null) return oChange(e);
+    var item = W.about.achievements[+t.dataset.vmore], files = [].slice.call(t.files); t.disabled = true;
+    try {
+      for (var i = 0; i < files.length; i++) {
+        msg('Uploading photo ' + (i + 1) + ' of ' + files.length + '…');
+        var r = await upBlob(await shrink(files[i], 1200), 'about');
+        (item.photos || (item.photos = [])).push({ url: r.url, path: r.path }); dirty();
+      }
+      render(); msg('Photos uploaded. Press Save changes to keep them.');
+    } catch (err) { render(); msg(errMsg(err)); }
+  };
+  onClick = function (e) {
+    var t = e.target.closest('[data-va]'); if (!t || !W) return oClick2(e);
+    if (t.dataset.va === 'xphoto') {
+      var gone = W.about.achievements[+t.dataset.i].photos.splice(+t.dataset.n, 1)[0];
+      if (gone.path) trash.push(gone.path); dirty(); render(); return;
+    }
+    if (t.dataset.va === 'xdel' && t.dataset.k === 'achievements' && t.dataset.sure) (W.about.achievements[+t.dataset.i].photos || []).forEach(function (p) { trash.push(p.path); });
+    return oClick2(e);
+  };
+ 
+ 
   function init() { mount(); start(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
