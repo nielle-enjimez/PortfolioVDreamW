@@ -1013,7 +1013,7 @@ adminInit().then(function(){if(location.hash==='#admin')renderAdmin()});
   }).join('');
   $('#work').innerHTML='<div class="card">'+
    '<div class="tools"><a class="btn" href="#skills">&lt; back</a><div class="r">'+likeBtn(x.id)+'</div></div>'+
-   '<div class="proj"><div><h2>'+esc(x.title)+'</h2><b style="font-size:.85rem">Description</b>'+longText(x.text||'No description added yet.')+'</div>'+
+   '<div class="proj"><div><h2>'+esc(x.title)+'</h2><b style="display:block;clear:both;margin-top:12px;font-size:.85rem">Description</b>'+longText(x.text||'No description added yet.')+'</div>'+
    (okImg(x.img)?'<img class="photo" src="'+esc(x.img)+'" alt="'+esc(x.title)+'" style="max-height:420px">':'')+'</div>'+
    (photos?'<div style="display:flex;flex-wrap:wrap;direction:rtl;gap:12px;margin-top:14px">'+photos+'</div>':'')+
    '<div class="meta" style="margin-top:14px"><div><b>Achievement Title:</b>'+esc(x.title)+'</div><div><b>Category:</b>Achievement</div></div>'+
