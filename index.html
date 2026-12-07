@@ -934,6 +934,28 @@ adminInit().then(function(){if(location.hash==='#admin')renderAdmin()});
 <&sol;body>
 <&sol;html>
 </script>
+<script>
+/* Add-on: Gmail compose, Where to find me, skill cards */
+(function(){
+ var data=ensureData,skills=renderSkills,contact=renderContact,aS=admSkills,aC=admContact,view=openAch;
+ ensureData=function(){data();if(!SITE.skillCards)SITE.skillCards=[]};
+ renderSkills=function(){ensureData();skills();if(!SITE.skillCards.length)return;
+  var box=$('#skillswrap .card'),el=document.createElement('div');box.insertBefore(el,box.lastElementChild);deck(el,SITE.skillCards,true,true)};
+ openAch=function(id){var a=SITE.achievements;SITE.achievements=a.concat(SITE.skillCards||[]);try{view(id)}finally{SITE.achievements=a}};
+ renderContact=function(){contact();var old=$('#findme');if(old)old.remove();var p=SITE.contact.location;if(!p)return;
+  $('#clist').closest('.card').insertAdjacentHTML('afterend','<div class="card" id="findme"><h2>Where to Find Me</h2><p>'+esc(p)+'</p><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p)+'">Open map</a></div>')};
+ admContact=function(){return fld('Where to find me (e.g. city, province)','contact.location',SITE.contact.location||'')+aC()};
+ admSkills=function(){ensureData();return aS()+'<h2>Skill cards</h2><button class="btn" data-x="add">+ Add skill card</button>'+SITE.skillCards.map(function(c,i){var p='skillCards.'+i+'.';return '<div class="card">'+fld('Title',p+'title',c.title)+imgFld('Image',p+'img',c.img)+fld('Description',p+'text',c.text,{area:1,rows:4})+'<button class="btn out del" data-x="del" data-i="'+i+'">Delete</button></div>'}).join('')};
+ document.addEventListener('click',function(e){
+  var m=e.target.closest('a[href^="mailto:"]');
+  if(m){e.preventDefault();var to=m.getAttribute('href').slice(7).split('?')[0];window.open('https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(decodeURIComponent(to)),'_blank','noopener');return}
+  var b=e.target.closest('[data-x]');if(!b)return;
+  if(b.dataset.x==='add')SITE.skillCards.push({id:'s'+Date.now().toString(36),title:'New skill',img:'',text:''});
+  else{if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Tap again to confirm';return}SITE.skillCards.splice(+b.dataset.i,1)}
+  dirty();renderAdmin()});
+ renderAll();if(location.hash==='#admin')renderAdmin();
+})();
+</script>
 <script src="admin.js"></script>
 </body>
 </html>
