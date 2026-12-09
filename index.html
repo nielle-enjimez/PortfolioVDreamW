@@ -212,6 +212,16 @@ pre.code{background:rgba(255,255,255,.75);color:#1b1b1b;border:1px solid var(--l
 }
 /* light yellow hue behind the text on About and Contacts */
 @media(min-width:820px){.grid2>.hero .in{width:47%;max-width:47%;box-sizing:border-box;border-radius:0;background:linear-gradient(90deg,rgba(255,255,255,.97) 0%,rgba(255,255,255,.9) 30%,rgba(255,255,255,.65) 55%,rgba(255,255,255,.3) 78%,rgba(255,255,255,0) 100%)}}
+/* Home welcome animation */
+@keyframes vdUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes vdIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+@keyframes vdSide{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+[data-view="home"]>h1{animation:vdUp .8s ease-out backwards}
+[data-view="home"]>.sub{animation:vdUp .8s .25s ease-out backwards}
+[data-view="home"] .show{animation:vdIn .9s .45s ease-out backwards}
+[data-view="home"] .grid2>div:last-child{animation:vdSide .9s .7s ease-out backwards}
+}
 </style>
 </head>
 <body>
@@ -680,6 +690,16 @@ pre.code{background:rgba(255,255,255,.75);color:#1b1b1b;border:1px solid var(--l
 @media(min-width:820px){.grid2:has(>.hero){grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:start}.grid2>.hero{aspect-ratio:4/3;max-width:none}}
 /* light yellow hue behind the text on About and Contacts */
 @media(min-width:820px){.grid2>.hero .in{width:47%;max-width:47%;box-sizing:border-box;border-radius:0;background:linear-gradient(90deg,rgba(255,255,255,.97) 0%,rgba(255,255,255,.9) 30%,rgba(255,255,255,.65) 55%,rgba(255,255,255,.3) 78%,rgba(255,255,255,0) 100%)}}
+/* Home welcome animation */
+@keyframes vdUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes vdIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+@keyframes vdSide{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+[data-view="home"]>h1{animation:vdUp .8s ease-out backwards}
+[data-view="home"]>.sub{animation:vdUp .8s .25s ease-out backwards}
+[data-view="home"] .show{animation:vdIn .9s .45s ease-out backwards}
+[data-view="home"] .grid2>div:last-child{animation:vdSide .9s .7s ease-out backwards}
+}
 <&sol;style>
 <&sol;head>
 <body>
