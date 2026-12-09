@@ -1115,7 +1115,7 @@ adminInit().then(function(){if(location.hash==='#admin')renderAdmin()});
  renderAbout=function(){
   about();
   var r=$('#resume');
-  if(r)r.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span class="pill" style="margin:0">RESUME</span><a class="btn" href="#work-resume">VIEW &gt;</a></div>';
+  if(r)r.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><b style="font-size:1.5rem;letter-spacing:.06em">RESUME</b><a class="btn" href="#work-resume">VIEW &gt;</a></div>';
   var c=$('#chero'),cp=SITE.about.contactPhoto;
   if(c&&okImg(cp))c.src=cp;
  };
