@@ -210,6 +210,8 @@ pre.code{background:rgba(255,255,255,.75);color:#1b1b1b;border:1px solid var(--l
 .grid2>.hero{width:100%;max-width:none;aspect-ratio:2.4/1;min-height:320px;border:0;outline:0;border-radius:0;background:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
 .grid2>.hero>img{object-position:center 15%}
 }
+/* light yellow hue behind the text on About and Contacts */
+@media(min-width:820px){.grid2>.hero .in{max-width:50%;border-radius:0;background:linear-gradient(90deg,rgba(255,241,170,.95),rgba(255,244,190,.7) 60%,transparent)}}
 </style>
 </head>
 <body>
@@ -676,6 +678,8 @@ pre.code{background:rgba(255,255,255,.75);color:#1b1b1b;border:1px solid var(--l
 .pfl>.list{order:4;grid-column:1/-1}
 }
 @media(min-width:820px){.grid2:has(>.hero){grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:start}.grid2>.hero{aspect-ratio:4/3;max-width:none}}
+/* light yellow hue behind the text on About and Contacts */
+@media(min-width:820px){.grid2>.hero .in{max-width:50%;border-radius:0;background:linear-gradient(90deg,rgba(255,241,170,.95),rgba(255,244,190,.7) 60%,transparent)}}
 <&sol;style>
 <&sol;head>
 <body>
@@ -1098,7 +1102,7 @@ adminInit().then(function(){if(location.hash==='#admin')renderAdmin()});
   var skills=(SITE.skills||[]).length?'<h3>Skills</h3>'+SITE.skills.map(function(g){return '<small>'+esc(g.title)+'</small><ul>'+(g.items||[]).map(function(i){return '<li>'+esc(i)+'</li>'}).join('')+'</ul>'}).join(''):'';
   var first=side.filter(function(r){return /personal|contact/i.test(r.title)}),rest=side.filter(function(r){return first.indexOf(r)<0});
   $('#work').innerHTML='<div class="card"><div class="tools"><a class="btn" href="#about">&lt; back</a></div>'+
-   (R.length?'<div class="rs"><aside>'+(okImg(a.photo)?'<img src="'+esc(a.photo)+'" alt="'+esc(a.name)+'">':'')+first.map(sec).join('')+skills+rest.map(sec).join('')+'</aside>'+
+   (R.length?'<div class="rs"><aside>'+(okImg(a.resumePhoto||a.photo)?'<img src="'+esc(a.resumePhoto||a.photo)+'" alt="'+esc(a.name)+'">':'')+first.map(sec).join('')+skills+rest.map(sec).join('')+'</aside>'+
    '<article><h1>'+esc(a.name)+'</h1><div class="role">'+esc(a.kicker)+'</div><hr>'+main.map(sec).join('')+'</article></div>'
    :'<p>The resume is empty. Add sections in Admin &gt; About &gt; Resume.</p>')+
    '<div style="text-align:right;margin-top:14px"><a class="btn out" href="#about">exit</a></div></div>';
@@ -1112,6 +1116,8 @@ adminInit().then(function(){if(location.hash==='#admin')renderAdmin()});
   about();
   var r=$('#resume');
   if(r)r.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span class="pill" style="margin:0">RESUME</span><a class="btn" href="#work-resume">VIEW &gt;</a></div>';
+  var c=$('#chero'),cp=SITE.about.contactPhoto;
+  if(c&&okImg(cp))c.src=cp;
  };
  renderAll();
 })();
