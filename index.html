@@ -306,7 +306,7 @@ pre.code{background:rgba(255,255,255,.75);color:#1b1b1b;border:1px solid var(--l
 function $(s){return document.querySelector(s)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function okImg(u){return /^(data:image\/(jpeg|png|webp|gif);base64,|https:\/\/|\/_blob\/)/.test(u||'')?u:''}
-function okUrl(u){return /^(https:\/\/|mailto:)/.test(u||'')?u:''}
+function okUrl(u){return /^(https:\/\/|mailto:|tel:)/.test(u||'')?u:''}
 function paras(t){return String(t||'').split(/\n\s*\n/).map(function(p){return p.trim()}).filter(Boolean)}
 var SITE=JSON.parse($('#site-data').textContent);
 var IC={
@@ -772,7 +772,7 @@ pre.code{background:rgba(255,255,255,.75);color:#1b1b1b;border:1px solid var(--l
 function $(s){return document.querySelector(s)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function okImg(u){return /^(data:image\/(jpeg|png|webp|gif);base64,|https:\/\/|\/_blob\/)/.test(u||'')?u:''}
-function okUrl(u){return /^(https:\/\/|mailto:)/.test(u||'')?u:''}
+function okUrl(u){return /^(https:\/\/|mailto:|tel:)/.test(u||'')?u:''}
 function paras(t){return String(t||'').split(/\n\s*\n/).map(function(p){return p.trim()}).filter(Boolean)}
 var SITE=JSON.parse($('#site-data').textContent);
 var IC={
@@ -1068,12 +1068,20 @@ adminInit().then(function(){if(location.hash==='#admin')renderAdmin()});
 
  var work=renderWork,about=renderAbout;
 
+ function lk(t){
+  return esc(t).replace(/\+?\d[\d\s\-()]{8,}\d/g,function(m){
+   var d=m.replace(/\D/g,'');
+   if(d.length<10||d.length>13)return m;
+   var n=/^09\d{9}$/.test(d)?'+63'+d.slice(1):(m.trim().charAt(0)==='+'?'+'+d:d);
+   return '<a href="tel:'+n+'" style="color:inherit;text-decoration:underline">'+m+'</a>';
+  });
+ }
  function fmt(t){
   var out='',ul=false;
   String(t||'').split('\n').forEach(function(l){
    l=l.trim();
-   if(/^[-•*]\s+/.test(l)){if(!ul){out+='<ul>';ul=true}out+='<li>'+esc(l.replace(/^[-•*]\s+/,''))+'</li>'}
-   else{if(ul){out+='</ul>';ul=false}if(l)out+='<p>'+esc(l)+'</p>'}
+   if(/^[-•*]\s+/.test(l)){if(!ul){out+='<ul>';ul=true}out+='<li>'+lk(l.replace(/^[-•*]\s+/,''))+'</li>'}
+   else{if(ul){out+='</ul>';ul=false}if(l)out+='<p>'+lk(l)+'</p>'}
   });
   return out+(ul?'</ul>':'');
  }
