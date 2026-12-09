@@ -1103,7 +1103,7 @@ adminInit().then(function(){if(location.hash==='#admin')renderAdmin()});
  renderAbout=function(){
   about();
   var r=$('#resume');
-  if(r&&!r.querySelector('[href="#work-resume"]'))r.insertAdjacentHTML('beforeend','<div style="text-align:right"><a class="btn" href="#work-resume">View resume &gt;</a></div>');
+  if(r)r.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span class="pill" style="margin:0">RESUME</span><a class="btn" href="#work-resume">VIEW &gt;</a></div>';
  };
  renderAll();
 })();
