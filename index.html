@@ -1030,6 +1030,84 @@ adminInit().then(function(){if(location.hash==='#admin')renderAdmin()});
  renderAll();
 })();
 </script>
+<script>
+/* Resume box under the About photo (laptop view) */
+(function(){
+ var st=document.createElement('style');
+ st.textContent='@media(min-width:820px){.grid2.has-resume>div:nth-child(2){grid-row:1/span 2;align-self:start}.grid2.has-resume>#resume{grid-column:1;grid-row:2;align-self:start;margin:0 12px 0 16px}}#resume .more{max-height:16em}';
+ document.head.appendChild(st);
+ var prev=renderAbout;
+ renderAbout=function(){
+  prev();
+  var g=$('#aboutwrap .grid2'),a=SITE.about;
+  if(!g||!a.resume.some(function(r){return r.text}))return;
+  var cards=g.children[1].querySelectorAll(':scope>.card');
+  if(cards.length<=a.boxes.length)return;
+  var r=cards[cards.length-1];
+  r.id='resume';
+  r.insertAdjacentHTML('afterbegin','<span class="pill">RESUME</span>');
+  g.appendChild(r);
+  g.classList.add('has-resume');
+ };
+ renderAll();
+})();
+</script>
+<script>
+/* Resume page: opens from the Resume box on About, laid out like a resume */
+(function(){
+ var st=document.createElement('style');
+ st.textContent='.rs{display:grid;grid-template-columns:1fr;border-radius:14px;overflow:hidden;margin-top:12px;color:#1b1b1b;box-shadow:0 4px 18px rgba(0,0,0,.3)}'+
+  '@media(min-width:760px){.rs{grid-template-columns:34% 1fr}}'+
+  '.rs aside{background:#1f3a5f;color:#fff;padding:24px 22px}.rs article{background:#fff;padding:28px 30px}'+
+  '.rs aside img{width:100%;aspect-ratio:1/1.1;object-fit:cover;object-position:center top;display:block;margin-bottom:18px;background:#fff}'+
+  '.rs h3{font-size:1.15rem;letter-spacing:.02em;text-transform:uppercase;margin:20px 0 8px}.rs aside h3{color:#fff}.rs article h3{color:#1f3a5f}'+
+  '.rs h1{margin:0;color:#1f3a5f;font-size:2.1rem;line-height:1.1}.rs .role{font-size:1.1rem;margin:6px 0 10px}.rs hr{border:0;border-top:3px solid #1b1b1b;margin:0 0 6px}'+
+  '.rs p{margin:0 0 6px;line-height:1.55;font-size:.92rem}.rs ul{margin:0 0 8px;padding-left:20px}.rs li{margin-bottom:4px;line-height:1.5;font-size:.92rem}'+
+  '.rs aside small{display:block;font-weight:700;margin-top:6px}';
+ document.head.appendChild(st);
+
+ var work=renderWork,about=renderAbout;
+
+ function fmt(t){
+  var out='',ul=false;
+  String(t||'').split('\n').forEach(function(l){
+   l=l.trim();
+   if(/^[-•*]\s+/.test(l)){if(!ul){out+='<ul>';ul=true}out+='<li>'+esc(l.replace(/^[-•*]\s+/,''))+'</li>'}
+   else{if(ul){out+='</ul>';ul=false}if(l)out+='<p>'+esc(l)+'</p>'}
+  });
+  return out+(ul?'</ul>':'');
+ }
+ function sec(r){return '<h3>'+esc(r.title)+'</h3>'+fmt(r.text)}
+ function rank(t,list){t=t.toLowerCase();for(var i=0;i<list.length;i++)if(list[i].test(t))return i;return list.length}
+
+ renderWork=function(id){
+  if(id!=='resume')return work(id);
+  var a=SITE.about,R=(a.resume||[]).filter(function(r){return r.text&&r.text.trim()}),
+      side=[],main=[];
+  R.forEach(function(r){(/personal|contact|language|certif|training/i.test(r.title)?side:main).push(r)});
+  side.sort(function(x,y){return rank(x.title,[/personal|contact/,/language/,/certif|training/])-rank(y.title,[/personal|contact/,/language/,/certif|training/])});
+  main.sort(function(x,y){var o=[/objective|summary|profile/,/experience/,/education/];return rank(x.title,o)-rank(y.title,o)});
+  var skills=(SITE.skills||[]).length?'<h3>Skills</h3>'+SITE.skills.map(function(g){return '<small>'+esc(g.title)+'</small><ul>'+(g.items||[]).map(function(i){return '<li>'+esc(i)+'</li>'}).join('')+'</ul>'}).join(''):'';
+  var first=side.filter(function(r){return /personal|contact/i.test(r.title)}),rest=side.filter(function(r){return first.indexOf(r)<0});
+  $('#work').innerHTML='<div class="card"><div class="tools"><a class="btn" href="#about">&lt; back</a></div>'+
+   (R.length?'<div class="rs"><aside>'+(okImg(a.photo)?'<img src="'+esc(a.photo)+'" alt="'+esc(a.name)+'">':'')+first.map(sec).join('')+skills+rest.map(sec).join('')+'</aside>'+
+   '<article><h1>'+esc(a.name)+'</h1><div class="role">'+esc(a.kicker)+'</div><hr>'+main.map(sec).join('')+'</article></div>'
+   :'<p>The resume is empty. Add sections in Admin &gt; About &gt; Resume.</p>')+
+   '<div style="text-align:right;margin-top:14px"><a class="btn out" href="#about">exit</a></div></div>';
+  setTimeout(function(){
+   document.querySelectorAll('[data-nav]').forEach(function(n){if(n.dataset.nav==='about')n.setAttribute('aria-current','page');else n.removeAttribute('aria-current')});
+   document.title='Resume · Verdant Dreamwaves';
+  },0);
+ };
+
+ renderAbout=function(){
+  about();
+  var r=$('#resume');
+  if(r&&!r.querySelector('[href="#work-resume"]'))r.insertAdjacentHTML('beforeend','<div style="text-align:right"><a class="btn" href="#work-resume">View resume &gt;</a></div>');
+ };
+ renderAll();
+})();
+</script>
 <script src="admin.js"></script>
 </body>
 </html>
