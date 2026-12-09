@@ -243,12 +243,13 @@ var VDA_SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmF
     return oClick2(e);
   };
  
-   /* ---------- NEW: separate photos for About, Contacts and Resume ---------- */
+    /* ---------- NEW: separate photos for About, Contacts and Resume ---------- */
   var oAbout2 = tabAbout;
   tabAbout = function () {
     var h = oAbout2(), a = W.about;
     h = h.replace('>Photo<', '>About page photo<');
-    return h.replace('<h3>Boxes</h3>', imgFld('Contacts page photo (leave empty to use the About photo)', 'about.contactPhoto', a.contactPhoto) + imgFld('Resume photo (leave empty to use the About photo)', 'about.resumePhoto', a.resumePhoto) + '<h3>Boxes</h3>');
+    h = h.replace('<h3>Boxes</h3>', imgFld('Contacts page photo (leave empty to use the About photo)', 'about.contactPhoto', a.contactPhoto) + '<h3>Boxes</h3>');
+    return h.replace('<h3>Resume</h3>', '<h3>Resume</h3>' + imgFld('Resume photo (only used on the resume page)', 'about.resumePhoto', a.resumePhoto));
   };
   function init() { mount(); start(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
