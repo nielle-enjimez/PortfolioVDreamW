@@ -1143,35 +1143,44 @@ adminInit().then(function(){if(location.hash==='#admin')renderAdmin()});
 })();
 </script>
 <script>
-/* Verdant Dreamwaves opening: dreamy blue, yellow and green swirl, then the waves lift up to the logo */
+/* Verdant Dreamwaves opening: dreamy swirling waves and pastel clouds, then the waves lift to the logo and the dream stays as a hue */
 (function(){
  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  var st=document.createElement('style');
  st.textContent=
   'html.vd-up header{position:relative;z-index:100001}'+
-  '#vdIntro{position:fixed;left:0;top:0;width:100%;height:100vh;z-index:100000;background:linear-gradient(170deg,#4aa8ea,#2fbf9a 60%,#2fbf9a);transition:transform 1.3s cubic-bezier(.6,0,.3,1),opacity .6s ease}'+
+  '#vdIntro{position:fixed;left:0;top:0;width:100%;height:100vh;z-index:100000;background:linear-gradient(180deg,#7f86c9 0%,#d99ac0 34%,#ffc4a2 62%,#52cfc3 100%);transition:transform 1.3s cubic-bezier(.6,0,.3,1),opacity .6s ease}'+
   '#vdIntro .ov{position:absolute;inset:0;overflow:hidden}'+
-  '#vdIntro .sw{position:absolute;inset:-35%;filter:blur(46px);animation:vdSpin 8s linear infinite;'+
-   'background:radial-gradient(circle at 28% 30%,rgba(90,175,255,.95),transparent 38%),radial-gradient(circle at 50% 82%,rgba(61,213,152,.95),transparent 40%)}'+
-  '#vdIntro .sy{position:absolute;inset:-35%;filter:blur(46px);animation:vdSpin 6s linear infinite reverse,vdY 2.2s ease-in forwards;'+
-   'background:radial-gradient(circle at 72% 38%,rgba(255,228,110,.95),transparent 36%)}'+
-  '#vdIntro .gl{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(255,255,255,.28),transparent 60%)}'+
+  '#vdIntro .cl{position:absolute;width:70vmax;height:70vmax;border-radius:50%;filter:blur(60px);opacity:.75;animation:vdCloud 6s ease-in-out infinite alternate}'+
+  '#vdIntro .c1{left:-25vmax;top:-30vmax;background:radial-gradient(circle,#ffd3b0,transparent 65%)}'+
+  '#vdIntro .c2{right:-30vmax;top:-10vmax;background:radial-gradient(circle,#c99cf0,transparent 65%);animation-delay:-2s}'+
+  '#vdIntro .c3{left:10vmax;top:20vmax;background:radial-gradient(circle,#ff9fb5,transparent 65%);animation-delay:-4s}'+
+  '#vdIntro .vx{position:absolute;left:50%;top:48%;width:120vmax;height:120vmax;margin:-60vmax 0 0 -60vmax;border-radius:50%;filter:blur(22px);opacity:.85;'+
+   'background:conic-gradient(from 0deg,#1c8e9c,#2b3f93,#c35fa6,#ffb08a,#ffe08a,#5fe3d0,#1c8e9c);'+
+   '-webkit-mask:radial-gradient(circle,transparent 6%,#000 22%,#000 46%,transparent 62%);mask:radial-gradient(circle,transparent 6%,#000 22%,#000 46%,transparent 62%);animation:vdVortex 3.6s cubic-bezier(.3,.1,.4,1) forwards}'+
+  '#vdIntro .gl{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(255,255,255,.35),transparent 58%)}'+
+  '#vdIntro .wv{position:absolute;left:0;bottom:0;width:200%;height:46%;animation:vdFlow 5s linear infinite;filter:url(#vdPaint)}'+
+  '#vdIntro .wv.b{height:38%;animation-duration:7s;animation-direction:reverse;opacity:.85}'+
   '#vdIntro .pt{position:absolute;bottom:-12px;border-radius:50%;background:radial-gradient(circle,#fff,rgba(255,255,255,0) 70%);animation:vdFloat linear infinite}'+
   '#vdIntro .vdt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2;transition:opacity .5s ease;'+
-   'font:800 clamp(1.8rem,7vw,4rem)/1.15 "Josefin Sans",Montserrat,Arial,sans-serif;color:#fff;letter-spacing:.05em;text-shadow:0 0 14px rgba(255,255,255,.85),0 0 38px rgba(120,220,255,.7)}'+
+   'font:800 clamp(1.8rem,7vw,4rem)/1.15 "Josefin Sans",Montserrat,Arial,sans-serif;color:#fff;letter-spacing:.05em;text-shadow:0 0 14px rgba(255,255,255,.9),0 0 40px rgba(255,170,210,.8),0 0 70px rgba(90,220,230,.6)}'+
   '#vdIntro .vdt span{display:inline-block;animation:vdLet .7s ease-out backwards}'+
   '#vdIntro.lift{transform:translateY(var(--vdup))}#vdIntro.lift .vdt{opacity:0}'+
   '#vdIntro.out{opacity:0;pointer-events:none}'+
-  '#vdIntro svg{position:absolute;left:0;top:calc(100% - 1px);width:200%;height:64px;animation:vdFlow 2.6s linear infinite}'+
-  '#vdIntro svg.b{height:52px;animation-duration:3.6s;animation-direction:reverse}'+
+  '#vdIntro svg.edge{position:absolute;left:0;top:calc(100% - 1px);width:200%;height:64px;animation:vdFlow 2.6s linear infinite}'+
+  '#vdIntro svg.edge.b{height:52px;animation-duration:3.6s;animation-direction:reverse}'+
   '.vd-pulse{animation:vdPulse .6s ease-out}'+
-  '#vdHues{position:fixed;inset:-5%;z-index:-1;pointer-events:none;filter:blur(36px);opacity:0;transition:opacity 1.6s ease;'+
-   'background:radial-gradient(circle at 12% 22%,rgba(110,220,150,.55),transparent 45%),radial-gradient(circle at 88% 28%,rgba(255,236,140,.45),transparent 45%),radial-gradient(circle at 50% 95%,rgba(90,205,205,.5),transparent 50%);animation:vdDrift 14s ease-in-out infinite alternate}'+
+  '#vdHues{position:fixed;inset:-8%;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.8s ease;overflow:hidden}'+
   '#vdHues.on{opacity:1}'+
-  '@keyframes vdSpin{to{transform:rotate(360deg)}}'+
-  '@keyframes vdY{to{filter:blur(46px) hue-rotate(78deg)}}'+
+  '#vdHues i{position:absolute;inset:0;filter:blur(40px);animation:vdDrift 16s ease-in-out infinite alternate;'+
+   'background:radial-gradient(circle at 12% 20%,rgba(95,225,200,.6),transparent 44%),radial-gradient(circle at 88% 24%,rgba(255,170,200,.5),transparent 44%),radial-gradient(circle at 70% 85%,rgba(255,215,150,.5),transparent 46%),radial-gradient(circle at 25% 88%,rgba(150,140,230,.5),transparent 46%)}'+
+  '#vdHues b{position:absolute;left:50%;top:50%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;border-radius:50%;filter:blur(50px);opacity:.38;animation:vdSpinSlow 70s linear infinite;'+
+   'background:conic-gradient(from 0deg,#2fb8b0,#4a5cc4,#d27ab8,#ffc19a,#fbe39a,#74e6d2,#2fb8b0);-webkit-mask:radial-gradient(circle,transparent 20%,#000 38%,#000 52%,transparent 66%);mask:radial-gradient(circle,transparent 20%,#000 38%,#000 52%,transparent 66%)}'+
+  '@keyframes vdVortex{0%{transform:rotate(-120deg) scale(.35);opacity:0}25%{opacity:.9}100%{transform:rotate(420deg) scale(1.1);opacity:.8}}'+
+  '@keyframes vdCloud{to{transform:translate(6vmax,3vmax) scale(1.12)}}'+
+  '@keyframes vdSpinSlow{to{transform:rotate(360deg)}}'+
   '@keyframes vdLet{0%{opacity:0;transform:translateY(34px)}55%{opacity:1;transform:translateY(-12px)}100%{opacity:1;transform:none}}'+
-  '@keyframes vdFloat{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-105vh);opacity:0}}'+
+  '@keyframes vdFloat{0%{transform:translateY(0);opacity:0}15%{opacity:.95}100%{transform:translateY(-105vh);opacity:0}}'+
   '@keyframes vdFlow{to{transform:translateX(-50%)}}'+
   '@keyframes vdPulse{40%{transform:scale(1.05)}}'+
   '@keyframes vdDrift{to{transform:translate(2%,-2%) scale(1.06)}}'+
@@ -1182,20 +1191,23 @@ adminInit().then(function(){if(location.hash==='#admin')renderAdmin()});
   'html.vd-first [data-view="home"] .show{animation-delay:3.15s}html.vd-first [data-view="home"] .grid2>div:last-child{animation-delay:3.4s}';
  document.head.appendChild(st);
 
- var hu=document.createElement('div');hu.id='vdHues';document.body.appendChild(hu);
+ var hu=document.createElement('div');hu.id='vdHues';hu.innerHTML='<i></i><b></b>';document.body.appendChild(hu);
  var h=location.hash;
  if(h&&h!=='#home'&&h!=='#'){hu.className='on';return}
 
  var logo=document.querySelector('.top')||document.querySelector('header'),
      stop=Math.max(0,Math.round(logo.getBoundingClientRect().bottom)),
-     P='M0 0V60Q150 120 300 60T600 60T900 60T1200 60V0Z',
+     E='M0 0V60Q150 120 300 60T600 60T900 60T1200 60V0Z',
+     S='M0 90'+'q37.5 -48 75 0t75 0'.repeat(8)+'V200H0Z',
      o=document.createElement('div'),n=0,dots='';
- for(var i=0;i<18;i++){var s=3+Math.random()*7;dots+='<i class="pt" style="left:'+(Math.random()*100).toFixed(1)+'%;width:'+s+'px;height:'+s+'px;animation-duration:'+(2.4+Math.random()*2).toFixed(1)+'s;animation-delay:'+(Math.random()*1.8).toFixed(1)+'s"></i>'}
+ for(var i=0;i<20;i++){var s=3+Math.random()*7;dots+='<i class="pt" style="left:'+(Math.random()*100).toFixed(1)+'%;width:'+s+'px;height:'+s+'px;animation-duration:'+(2.4+Math.random()*2).toFixed(1)+'s;animation-delay:'+(Math.random()*1.8).toFixed(1)+'s"></i>'}
  o.id='vdIntro';o.setAttribute('aria-hidden','true');
  o.style.setProperty('--vdup',(stop-window.innerHeight)+'px');
- o.innerHTML='<div class="ov"><div class="sw"></div><div class="sy"></div><div class="gl"></div>'+dots+'</div>'+
+ o.innerHTML='<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="vdg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ff0de"/><stop offset=".55" stop-color="#2bb3b3"/><stop offset="1" stop-color="#1d5f96"/></linearGradient><linearGradient id="vdg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb6c8"/><stop offset=".6" stop-color="#8a74d0"/><stop offset="1" stop-color="#2d3f92"/></linearGradient><filter id="vdPaint"><feTurbulence type="fractalNoise" baseFrequency=".012 .03" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="12"/></filter></defs></svg>'+
+  '<div class="ov"><i class="cl c1"></i><i class="cl c2"></i><i class="cl c3"></i><i class="vx"></i><div class="gl"></div>'+
+  '<svg class="wv b" viewBox="0 0 1200 200" preserveAspectRatio="none"><path d="'+S+'" fill="url(#vdg2)"/></svg><svg class="wv" viewBox="0 0 1200 200" preserveAspectRatio="none"><path d="'+S+'" fill="url(#vdg1)"/></svg>'+dots+'</div>'+
   '<div class="vdt">'+['Verdant','Dreamwaves'].map(function(w){return '<div>'+w.split('').map(function(c){return '<span style="animation-delay:'+(n++*0.055).toFixed(2)+'s">'+c+'</span>'}).join('')+'</div>'}).join('')+'</div>'+
-  '<svg class="b" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="'+P+'" fill="rgba(90,175,255,.7)"/></svg><svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="'+P+'" fill="#2fbf9a"/></svg>';
+  '<svg class="edge b" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="'+E+'" fill="rgba(255,170,200,.75)"/></svg><svg class="edge" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="'+E+'" fill="#52cfc3"/></svg>';
  document.documentElement.classList.add('vd-first');
  document.body.appendChild(o);
  setTimeout(function(){o.classList.add('lift');document.documentElement.classList.add('vd-up')},1900);
